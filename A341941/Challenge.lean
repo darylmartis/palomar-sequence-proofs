@@ -105,7 +105,7 @@ def cut : Labels α →+ GraphVector (Edge α) where
     induction e.1 using Sym2.inductionOn with
     | _ a b =>
       change (t a + s a) + (t b + s b) = (t a + t b) + (s a + s b)
-      abel
+      exact add_add_add_comm _ _ _ _
 
 variable [Fintype α] [DecidableEq α]
 
@@ -145,7 +145,8 @@ instance : MulAction (SwitchGroup α) (Graph α) where
       induction e.1 using Sym2.inductionOn with
       | _ a b => rfl
     rw [hmul, map_add, map_add, hcut]
-    abel
+    simp only [add_assoc, add_comm]
+    rfl
 
 def allEdges : Graph α := fun _ => 1
 

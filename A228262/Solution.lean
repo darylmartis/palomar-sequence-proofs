@@ -29,8 +29,8 @@ namespace OMA.S_oeis_a228262
 
 /-- The third-difference array of a length-6 array. -/
 def thirdDiff (x : Fin 6 → ℤ) : Fin 3 → ℤ := fun i =>
-  x ⟨i.val + 3, by omega⟩ - 3 * x ⟨i.val + 2, by omega⟩ + 3 * x ⟨i.val + 1, by omega⟩ -
-    x ⟨i.val, by omega⟩
+  x i.succ.succ.succ - 3 * x i.succ.succ.castSucc + 3 * x i.succ.castSucc.castSucc -
+    x i.castSucc.castSucc.castSucc
 
 /-- A228262(n): the number of distinct third differences of length-6 arrays over `0..n`. -/
 noncomputable def a (n : ℕ) : ℕ :=
