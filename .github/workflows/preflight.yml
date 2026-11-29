@@ -6,7 +6,7 @@ on:
         description: JSON array of sequence IDs
         required: true
         type: string
-        default: '["A054727","A159225","A193020","A228262","A258969","A284230","A321170","A332759","A341941","A400813"]'
+        default: '["A054727","A159225","A193020","A221022","A221589","A228262","A258969","A284230","A321170","A332759","A334559","A341941","A344960","A400813"]'
 permissions:
   contents: read
 jobs:
@@ -19,7 +19,7 @@ jobs:
         env:
           SEQUENCES: ${{ inputs.sequences }}
         run: |
-          node -e 'const fs=require("fs");const ids=JSON.parse(process.env.SEQUENCES);const allowed=["A054727","A159225","A193020","A228262","A258969","A284230","A321170","A332759","A341941","A400813"];if(!Array.isArray(ids)||!ids.length||new Set(ids).size!==ids.length||ids.some(id=>!allowed.includes(id)))throw Error("Unrecognized or duplicate sequence ID");fs.appendFileSync(process.env.GITHUB_OUTPUT,"matrix="+JSON.stringify({include:ids.map(id=>({sequence:id,code:id.toLowerCase()}))})+"\n");'
+          node -e 'const fs=require("fs");const ids=JSON.parse(process.env.SEQUENCES);const allowed=["A054727","A159225","A193020","A221022","A221589","A228262","A258969","A284230","A321170","A332759","A334559","A341941","A344960","A400813"];if(!Array.isArray(ids)||!ids.length||new Set(ids).size!==ids.length||ids.some(id=>!allowed.includes(id)))throw Error("Unrecognized or duplicate sequence ID");fs.appendFileSync(process.env.GITHUB_OUTPUT,"matrix="+JSON.stringify({include:ids.map(id=>({sequence:id,code:id.toLowerCase()}))})+"\n");'
   verify:
     needs: select
     name: ${{ matrix.sequence }}

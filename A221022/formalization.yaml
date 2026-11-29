@@ -1,0 +1,56 @@
+version: "v0.4"
+project:
+  name: "Counting exactly-one-neighbor patterns on four-column strips (A221022)"
+  description: "In a four-column strip colored with four colors, mark each cell that shares its color with exactly one horizontal, vertical, or antidiagonal neighbor. How many different marked patterns can occur? For height n ≥ 4, precisely 2592 × 4^(n−4) of the 16^n binary patterns are impossible. A finite automaton recognizes the realizable row sequences, yielding this count and a rational generating function for all positive heights."
+  authors:
+    - name: "Daryl Martis"
+      github: "darylmartis"
+  responsible_maintainers:
+    - name: "Daryl Martis"
+      github: "darylmartis"
+  license: "Apache-2.0"
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05A15"
+    - "68Q45"
+sources:
+  - title: "On-Line Encyclopedia of Integer Sequences, A221022"
+    id: "https://oeis.org/A221022"
+    location: "https://oeis.org/A221022"
+    relationship: "formalizes"
+    authors:
+      - "R. H. Hardin"
+    contributors:
+      - name: "Colin Barker"
+        role: "Proposed the generating function and explicit formula on August 3, 2018."
+related_formalizations:
+  - title: "Left to Solve proof for A221022"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/70216e25ba40a5a6066c0fde2f46b86d63460504/proofs/oeis-a221022.lean"
+    relationship: "adapts"
+    note: "Daryl Martis submitted the AI-assisted proof in pull request 78303."
+  - title: "Left to Solve statement for A221022"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/4b55a26649aef07e71085e30257e46e2387023e4/statements/oeis-a221022.lean"
+    relationship: "adapts"
+    note: "GitHub contributor kaceymon formalized the grid, its output map and both conjectures in pull request 63691."
+  - title: "Left to Solve proof for the related A220749 strip enumeration"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/c5b1038e7f79bfe18f83688669d0d0410c230e92/proofs/oeis-a220749.lean"
+    relationship: "adapts"
+    note: "The A221022 proof adapts row-word and counting lemmas from kaceymon's proof in pull request 70726. The transition rules and finite language certificates here implement the A221022 neighborhood."
+status:
+  scope: "The generating function starts at height one and gives the count at every positive height. The explicit formula holds for integer heights n ≥ 4. The finite rectangle has four columns, four available colors, and horizontal, vertical and antidiagonal adjacency within its boundary."
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gpt-6.2-astra"
+      framework: "OpenAI Codex"
+      tool_setup: "The agent developed the upstream Lean proof and its automaton certificates under Daryl Martis's direction. An AI agent adapted the statement and proof to this standalone project."
+  notes: "Lean verifies the finite certificates using kernel reduction, then derives both identities for arbitrary heights."
+fidelity:
+  divergences: "The OEIS description uses the term random array. The theorem counts the distinct binary maps attained over all colorings, independent of their probabilities or multiplicities. It expresses the rational generating function by multiplying through by a denominator with constant coefficient one."
+review:
+  status: "agent-reviewed"
+  notes: "An agent checked the marked-cell definition and both formulas against the source statement. A separate exact enumeration checked all 321 reachable row states and 1,783 reachable subsets. It verified that the missing-pattern counts at heights 1 through 4 are 8, 88, 622, and 2,592 and that the transfer identity T^4 v = 4 T^3 v holds on every reachable subset, with v counting the impossible final rows. This records computational and agent review. No independent human mathematical review is recorded here."
+acknowledgements: "R. H. Hardin introduced the sequence. Colin Barker proposed both identities. GitHub contributor kaceymon supplied the upstream statement and the related finite-state proof from which parts of the counting argument were adapted."

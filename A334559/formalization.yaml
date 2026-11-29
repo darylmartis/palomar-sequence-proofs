@@ -1,0 +1,76 @@
+version: "v0.4"
+project:
+  name: "The winner of the numbered kings elimination game (A334559)"
+  description: >-
+    Place numbered kings on an n by n board in row order. Each surviving king, in
+    turn, captures the highest-numbered king on a neighboring square when one is
+    available. The proof gives the largest surviving label for every positive
+    board size. It verifies a three-sweep description for n ≥ 5 and checks the
+    four smaller boards separately.
+  authors:
+    - name: "Daryl Martis"
+      github: "darylmartis"
+  responsible_maintainers:
+    - name: "Daryl Martis"
+      github: "darylmartis"
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["91A46"]
+sources:
+  - title: "On-Line Encyclopedia of Integer Sequences, A334559"
+    authors: ["Ali Sada", "M. F. Hasler"]
+    contributors:
+      - name: "Allan C. Wechsler"
+        role: "Described the elimination game and conjectured its winner on May 1, 2020."
+    relationship: "formalizes"
+    id: "https://oeis.org/A334559"
+    location: "https://oeis.org/A334559"
+    note: "The entry gives a piecewise formula for the sequence and conjectures that the game has this winner."
+related_formalizations:
+  - title: "Left to Solve statement for A334559"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/54335356b50969ff4110b309bd760099c5ce717c/statements/oeis-a334559.lean"
+    relationship: "adapts"
+    note: "The upstream statement credits Sudharsan Rajendiran and was submitted in pull request 70770."
+  - title: "Left to Solve proof for A334559"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/54335356b50969ff4110b309bd760099c5ce717c/proofs/oeis-a334559.lean"
+    relationship: "adapts"
+    note: "Daryl Martis (@darylmartis) submitted the Lean proof in pull request 80048. This port splits that proof into modules."
+status:
+  scope: >-
+    For every n ≥ 1 the largest living label, from some turn onward, equals 1
+    for n = 1 or 2 for n = 4. For each remaining size it is (n−1)²−1 for odd n,
+    n²−3 for n congruent to 2 modulo 4, or n²−5 for n divisible by 4.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["gpt-6.2-astra"]
+      framework: "OpenAI Codex"
+      tool_setup: "Coding agents developed the upstream proof under the direction of Daryl Martis and prepared the Palomar port."
+  notes: "The upstream proof submission identifies Codex and its model. Daryl Martis is responsible for the AI-assisted formalization."
+fidelity:
+  divergences: >-
+    The game uses zero-based row and column coordinates and a turn counter that
+    continues after captures cease. The statement expresses the winner as the
+    eventually constant maximum living label. For n ≥ 5 the proof verifies
+    that no two living kings are adjacent after three sweeps. The OEIS entry also
+    lists a generating function and recurrence outside the scope of this theorem.
+review:
+  status: "unchecked"
+  notes: >-
+    Left to Solve compiled the upstream proof and audited its axioms in GitHub
+    Actions run 46257019202. The port compiled with Lean 4.35.0-rc2. The
+    pinned Comparator matched the exported statements and checked the allowed
+    axioms. Lean's kernel and Nanoda independently accepted the solution export.
+    A separate mathematical review has not been documented.
+alignment:
+  namespace: "OMA.S_oeis_a334559"
+  statements:
+    - source: "OEIS A334559, conjectured game interpretation in the comments"
+      lean: "OMA.S_oeis_a334559.main"
+      module: "Solution"
+      status: "proved"
+      note: "The theorem covers all positive board sizes, including the two exceptions in the OEIS formula."

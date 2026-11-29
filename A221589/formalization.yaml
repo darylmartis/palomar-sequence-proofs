@@ -1,0 +1,45 @@
+version: "v0.4"
+project:
+  name: "Counting four-column patterns with one matching king-move neighbor (A221589)"
+  description: "Color an n-by-4 grid with four colors and mark each cell that has exactly one neighbor of the same color, counting diagonal neighbors as well. The theorem proves Colin Barker's generating function for the number of distinct markings at every positive height and his explicit count for heights greater than four. A finite automaton recognizes the possible markings row by row."
+  authors:
+    - name: "Daryl Martis"
+      github: "darylmartis"
+  responsible_maintainers:
+    - name: "Daryl Martis"
+      github: "darylmartis"
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05A15", "68Q45"]
+sources:
+  - title: "OEIS A221589, binary maps of cells with exactly one equal-colored king-move neighbor"
+    authors: ["R. H. Hardin"]
+    contributors:
+      - name: "Colin Barker"
+        role: "Proposed the generating function and closed form on August 9, 2018."
+    relationship: "formalizes"
+    id: "https://oeis.org/A221589"
+    location: "Formulas dated August 9, 2018"
+related_formalizations:
+  - title: "Left to Solve statement for A221589"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/05e4db22f36468e8134269f176c5287ffb0bffa6/statements/oeis-a221589.lean"
+    relationship: "adapts"
+    note: "GitHub contributor kaceymon supplied the statement used by the proof in pull request 65701."
+  - title: "Left to Solve proof for A221589"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/84f1c2ec9c4c308c77aae335012e11b2c3fe5eab/proofs/oeis-a221589.lean"
+    relationship: "adapts"
+    note: "Daryl Martis submitted the proof in pull request 79419. This project packages the proof with its own statement for Palomar."
+status:
+  scope: "The grid has four columns, four available colors, and up to eight neighbors per cell. The generating function starts at height one. The closed form 16^n − 2401 × 2^(2n−9) holds for n ≥ 5."
+automation:
+  methods:
+    - method: "agent"
+      models: ["gpt-6.2-astra"]
+      framework: "OpenAI Codex"
+      tool_setup: "The upstream proof submission documents the Codex model. Its Lean certificates compare the row transitions with a 38-state automaton. Codex prepared this standalone port."
+fidelity:
+  divergences: "The count is the number of distinct output masks attainable on a finite board. The formal power series statement clears the denominator, whose constant term is one."
+review:
+  status: "agent-reviewed"
+  notes: "Before submission, a separate Codex agent compared the Challenge with Hardin's OEIS definition and Barker's two formulas. It checked all eight offsets and the board boundary, the distinct-output count, the generating function's constant term, and the n ≥ 5 bound. The porting agent also enumerated all height-one and height-two colorings, recovering 8 and 180 distinct markings. These checks cover statement fidelity and the first two coefficients."

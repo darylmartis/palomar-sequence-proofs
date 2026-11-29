@@ -1,0 +1,65 @@
+version: "v0.4"
+project:
+  name: "The binary-complement permutation in Wythoff order (A344960)"
+  description: "Complement every bit of the nth word in Wythoff order and find its position again. For every positive n this position is A345253(A348366(n+1)) minus one, as conjectured by Mikhail Kurkov. The proof identifies a word's label with a sum of Fibonacci numbers along its tree path and recovers the complemented path from the recurrence."
+  authors:
+    - name: "Daryl Martis"
+      github: "darylmartis"
+  responsible_maintainers:
+    - name: "Daryl Martis"
+      github: "darylmartis"
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05A19", "11B39"]
+sources:
+  - title: "OEIS A344960, positions of binary complements in Wythoff word order"
+    id: "https://oeis.org/A344960"
+    location: "Formula dated November 28, 2024"
+    authors: ["Clark Kimberling"]
+    contributors:
+      - name: "Mikhail Kurkov"
+        role: "Conjecture proposer; the formula was noticed by Sequence Machine."
+    relationship: "formalizes"
+  - title: "OEIS A341258, Wythoff ordering of binary words"
+    id: "https://oeis.org/A341258"
+    authors: ["Clark Kimberling"]
+    relationship: "background"
+  - title: "OEIS A345253, maximal Fibonacci tree"
+    id: "https://oeis.org/A345253"
+    authors: ["J. Parker Shectman"]
+    relationship: "background"
+  - title: "OEIS A348366, recurrence for the tree index"
+    id: "https://oeis.org/A348366"
+    authors: ["Mikhail Kurkov"]
+    relationship: "background"
+  - title: "OEIS A072649, Fibonacci cohort indices"
+    id: "https://oeis.org/A072649"
+    authors: ["Antti Karttunen"]
+    relationship: "background"
+  - title: "OEIS A130312, Fibonacci numbers repeated by cohort"
+    id: "https://oeis.org/A130312"
+    authors: ["Edwin F. Sampang"]
+    relationship: "background"
+related_formalizations:
+  - title: "Left to Solve statement of A344960"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/5df61eb5cf8edd1861551bb590195412f71347f1/statements/oeis-a344960.lean"
+    relationship: "adapts"
+    note: "Daryl Martis submitted the statement in pull request 80931."
+  - title: "Left to Solve proof of A344960"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/5df61eb5cf8edd1861551bb590195412f71347f1/proofs/oeis-a344960.lean"
+    relationship: "adapts"
+    note: "Daryl Martis submitted the accepted proof in pull request 81816."
+status:
+  scope: "The identity holds at every positive index. The empty word and the root of the Fibonacci tree have auxiliary label one in the formalization."
+automation:
+  methods:
+    - method: "agent"
+      models: ["gpt-6.2-astra"]
+      framework: "OpenAI Codex"
+      tool_setup: "The upstream statement and proof submissions both report Codex assistance. Codex also prepared this standalone Lean port."
+fidelity:
+  divergences: "The formal statement uses a one-unit shift internally to encode word positions. Both shifts in the conjectured formula are retained."
+review:
+  status: "unchecked"
+  notes: "The upstream proof was checked by Lean and merged. The pre-submission review status records the absence of a documented independent mathematical review."
