@@ -120,7 +120,7 @@ theorem cell {n : ℕ} (rows : Fin n → Row) (i : Fin n) (j : Fin 4) :
     · subst u
       have hb : (i.val : ℤ) ≠ (i.val : ℤ) - 1 := by omega
       have ha : (i.val : ℤ) ≠ (i.val : ℤ) + 1 := by omega
-      simp only [if_neg hb, if_neg ha, Nat.add_zero, sameRow]
+      simp only [if_neg hb, if_neg ha, Nat.add_zero, sameRow, ite_true]
       apply Finset.sum_congr rfl
       intro k _
       apply indicators
