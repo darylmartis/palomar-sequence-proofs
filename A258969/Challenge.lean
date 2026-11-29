@@ -60,7 +60,7 @@ noncomputable def a227250 (n : ℕ) : ℕ :=
 solution with constant term one. Its index starts at zero. -/
 abbrev PalomarTarget : Prop :=
   ∀ A : PowerSeries ℚ, PowerSeries.coeff 0 A = 1 →
-      PowerSeries.derivative ℚ A = 1 + A ^ 3 →
+      PowerSeries.derivative A = 1 + A ^ 3 →
       ∀ n : ℕ, (a227250 (n + 1) : ℚ) = (n.factorial : ℚ) * PowerSeries.coeff n A
 
 /-- The main result, with its proposition given immediately above. -/

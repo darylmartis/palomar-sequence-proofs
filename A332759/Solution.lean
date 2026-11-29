@@ -325,10 +325,10 @@ lemma digit_bounds {C Q : ℝ} (hC : 0 < C)
     · calc
         C * Q ≤ p (n + 1) := hdec.antitone.le_of_tendsto hpLim _
         _ < p n := hdec (Nat.lt_succ_self n)
-        _ ≤ _ := Finset.prod_le_prod_of_subset_of_le_one hs (fun i _ => (rpos i).le)
+        _ ≤ _ := Finset.prod_le_prod_of_subset_of_le_one₀ hs (fun i _ => (rpos i).le)
           (fun i _ _ => (rlt i).le)
     · simpa only [Finset.prod_const_one] using
-        Finset.prod_lt_prod_of_nonempty (fun i _ => rpos i) (fun i _ => rlt i) hne
+        Finset.prod_lt_prod_of_nonempty₀ (fun i _ => rpos i) (fun i _ => rlt i) hne
   · simpa [a] using hr
   · simpa only [ident] using hpLim
 

@@ -89,7 +89,7 @@ def vertexPermHom : Equiv.Perm α →* MulAut (Multiplicative (Labels α)) where
   map_one' := rfl
   map_mul' _ _ := rfl
 
-private def endpointSum (t : Labels α) : Sym2 α → ZMod 2 :=
+def endpointSum (t : Labels α) : Sym2 α → ZMod 2 :=
   Sym2.lift ⟨fun a b => t a + t b, fun _ _ => add_comm _ _⟩
 
 def cut : Labels α →+ GraphVector (Edge α) where

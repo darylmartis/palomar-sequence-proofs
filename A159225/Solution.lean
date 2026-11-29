@@ -489,7 +489,7 @@ private lemma keyedGrid_injective (k : ℕ) : Function.Injective (keyedGrid k) :
 private def gridMap (k : ℕ) (s : Bool × Bool) : {b : Board k // IsGrid b} :=
   ⟨keyedGrid k s, s.1, s.2, rfl⟩
 
-noncomputable def gridEquiv (k : ℕ) : (Bool × Bool) ≃ {b : Board k // IsGrid b} :=
+private noncomputable def gridEquiv (k : ℕ) : (Bool × Bool) ≃ {b : Board k // IsGrid b} :=
   Equiv.ofBijective (gridMap k) ⟨fun _ _ h => keyedGrid_injective k (congrArg Subtype.val h),
     fun ⟨_, p, q, h⟩ => ⟨(p,q), Subtype.ext h.symm⟩⟩
 

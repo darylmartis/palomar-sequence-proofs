@@ -60,7 +60,7 @@ noncomputable def a227250 (n : ℕ) : ℕ :=
 solution with constant term one. Its index starts at zero. -/
 abbrev PalomarTarget : Prop :=
   ∀ A : PowerSeries ℚ, PowerSeries.coeff 0 A = 1 →
-      PowerSeries.derivative ℚ A = 1 + A ^ 3 →
+      PowerSeries.derivative A = 1 + A ^ 3 →
       ∀ n : ℕ, (a227250 (n + 1) : ℚ) = (n.factorial : ℚ) * PowerSeries.coeff n A
 
 end OMA.S_oeis_a258969
@@ -145,10 +145,10 @@ lemma expCoeff_mul (F G : PowerSeries ℚ) (n : ℕ) :
   rw [← fac]
   ring
 
-lemma expCoeff_succ (F : PowerSeries ℚ) (h : derivative ℚ F = 1 + F ^ 3) (n : ℕ) :
+lemma expCoeff_succ (F : PowerSeries ℚ) (h : derivative F = 1 + F ^ 3) (n : ℕ) :
     expCoeff F (n + 1) = (if n = 0 then 1 else 0) +
       binConv (expCoeff F) (binConv (expCoeff F) (expCoeff F)) n := by
-  have hD : expCoeff F (n + 1) = expCoeff (derivative ℚ F) n := by
+  have hD : expCoeff F (n + 1) = expCoeff (derivative F) n := by
     simp only [expCoeff, coeff_derivative, Nat.factorial_succ, Nat.cast_mul, Nat.cast_add,
       Nat.cast_one]
     ring
@@ -175,7 +175,7 @@ lemma cast_binConv (f g : ℕ → ℕ) (n : ℕ) :
 
 lemma coeffs_from_count {f : ℕ → ℕ} (h₀ : f 0 = 1)
     (hstep : ∀ n, f (n + 1) = (if n = 0 then 1 else 0) + binConv f (binConv f f) n)
-    (F : PowerSeries ℚ) (hF₀ : coeff 0 F = 1) (hF : derivative ℚ F = 1 + F ^ 3) :
+    (F : PowerSeries ℚ) (hF₀ : coeff 0 F = 1) (hF : derivative F = 1 + F ^ 3) :
     ∀ n, (f n : ℚ) = expCoeff F n := by
   intro n
   induction n using Nat.strong_induction_on with

@@ -981,7 +981,7 @@ set_option maxHeartbeats 900000 in
 theorem scan_eq {t : ℕ} (ht : 25 ≤ t) :
     (diffs t).scanl (·+·) (25*t) = (List.range 25).flatMap (row t) ++ [125*t] := by
   repeat' refine scanStep (by norm_num1 <;> omega) ?_
-  rfl
+  exact List.scanl_nil
 
 theorem mem_row {t n i : ℕ} :
     n ∈ row t i ↔

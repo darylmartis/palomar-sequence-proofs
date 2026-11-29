@@ -2059,19 +2059,49 @@ end A228262Proof
 
 namespace A228262Proof
 
+/-- Insertion on widths whose defining equations reduce in the certificate. -/
+def insertWidth (x : ℕ) : List ℕ → List ℕ
+  | [] => [x]
+  | y :: ys => if x ≤ y then x :: y :: ys else y :: insertWidth x ys
+
+theorem insertWidth_perm (x : ℕ) (xs : List ℕ) :
+    (insertWidth x xs).Perm (x :: xs) := by
+  induction xs with
+  | nil => exact List.Perm.refl _
+  | cons y ys ih =>
+    rw [insertWidth]
+    split
+    · exact List.Perm.refl _
+    · exact (ih.cons y).trans (List.Perm.swap x y ys)
+
+def sortWidths : List ℕ → List ℕ
+  | [] => []
+  | x :: xs => insertWidth x (sortWidths xs)
+
+theorem sortWidths_perm (xs : List ℕ) : (sortWidths xs).Perm xs := by
+  induction xs with
+  | nil => exact List.Perm.refl _
+  | cons x xs ih => exact (insertWidth_perm x (sortWidths xs)).trans (ih.cons x)
+
 def sortedWidths (b : Box) : List ℕ :=
-  (List.ofFn (fun i : Fin 6 => (b i).1 + (b i).2)).insertionSort (· ≤ ·)
+  sortWidths (List.ofFn (fun i : Fin 6 => (b i).1 + (b i).2))
 
 theorem volume_widths (n : ℕ) (b : Box) : boxVolume n b = evalWidths n (sortedWidths b) := by
   let g : ℕ → ℤ := fun d => ((n+1-d : ℕ) : ℤ)
-  have hp := ((List.perm_insertionSort (· ≤ ·) (List.ofFn (fun i : Fin 6 => (b i).1 + (b i).2))).map g).prod_eq
+  have hp := ((sortWidths_perm (List.ofFn (fun i : Fin 6 => (b i).1 + (b i).2))).map g).prod_eq
   unfold evalWidths sortedWidths
   change _ = (List.map g _).prod
   rw [hp, List.map_ofFn, List.prod_ofFn]
   rfl
 
+/-- Computable lexicographic order on width lists for normalization of the certificate. -/
+def widthsLE : List ℕ → List ℕ → Bool
+  | [], _ => true
+  | _ :: _, [] => false
+  | a :: as, b :: bs => if a = b then widthsLE as bs else decide (a < b)
+
 def widthTerms (cs : List (ℕ × ℤ)) : List (List ℕ × ℤ) :=
-  normW (fun a b => decide (a ≤ b)) (cs.map (fun p => (sortedWidths (readBox p.1), p.2)))
+  normW widthsLE (cs.map (fun p => (sortedWidths (readBox p.1), p.2)))
 
 theorem widthTerms_eval (n : ℕ) (cs : List (ℕ × ℤ)) :
     wValue (fun k => boxVolume n (readBox k)) cs = evalTerms n (widthTerms cs) := by

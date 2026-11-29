@@ -1563,11 +1563,11 @@ set_option maxHeartbeats 2000000 in
 lemma cubic_ode (Y : PowerSeries ℚ)
     (h0 : X * Y ^ 3 + (X ^ 2 - X) * Y ^ 2 + (2 * X - 1) * Y + 1 = 0) :
     (1050 * X ^ 2 - 140 * X - 126) * Y +
-      (-1050 * X ^ 3 + 1190 * X ^ 2 + 2026 * X + 36) * derivative ℚ Y +
+      (-1050 * X ^ 3 + 1190 * X ^ 2 + 2026 * X + 36) * derivative (R := ℚ) Y +
       (-1265 * X ^ 4 + 1580 * X ^ 3 + 4544 * X ^ 2 - 346 * X) *
-        derivative ℚ (derivative ℚ Y) +
+        derivative (R := ℚ) (derivative (R := ℚ) Y) +
       (-37 * X ^ 2 * (5 * X ^ 3 - 8 * X ^ 2 - 32 * X + 4)) *
-        derivative ℚ (derivative ℚ (derivative ℚ Y)) + 54 + 680 * X = 0 := by
+        derivative (R := ℚ) (derivative (R := ℚ) (derivative (R := ℚ) Y)) + 54 + 680 * X = 0 := by
   let p := 3 * X * Y ^ 2 + 2 * (X ^ 2 - X) * Y + 2 * X - 1
   let b := Y ^ 3 + (2 * X - 1) * Y ^ 2 + 2 * Y
   let c := 6 * X * Y + 2 * (X ^ 2 - X)
@@ -1576,27 +1576,27 @@ lemma cubic_ode (Y : PowerSeries ℚ)
   let f : PowerSeries ℚ := 6 * X
   let g := 6 * Y + 2 * (2 * X - 1)
   let h := 4 * Y
-  have hd2 : derivative ℚ (2 : PowerSeries ℚ) = 0 := Derivation.map_natCast _ 2
-  have hd3 : derivative ℚ (3 : PowerSeries ℚ) = 0 := Derivation.map_natCast _ 3
-  have hd6 : derivative ℚ (6 : PowerSeries ℚ) = 0 := Derivation.map_natCast _ 6
-  have h1 : p * derivative ℚ Y + b = 0 := by
-    have hh := congrArg (derivative ℚ) h0
+  have hd2 : derivative (R := ℚ) (2 : PowerSeries ℚ) = 0 := Derivation.map_natCast _ 2
+  have hd3 : derivative (R := ℚ) (3 : PowerSeries ℚ) = 0 := Derivation.map_natCast _ 3
+  have hd6 : derivative (R := ℚ) (6 : PowerSeries ℚ) = 0 := Derivation.map_natCast _ 6
+  have h1 : p * derivative (R := ℚ) Y + b = 0 := by
+    have hh := congrArg (derivative (R := ℚ)) h0
     simp only [map_add, map_sub, map_zero, Derivation.leibniz, derivative_pow,
       derivative_X, Derivation.map_one_eq_zero, hd2, smul_eq_mul] at hh
     dsimp [p, b]
     convert hh using 1; ring
-  have h2 : p * derivative ℚ (derivative ℚ Y) + c * (derivative ℚ Y) ^ 2 +
-      2 * d * derivative ℚ Y + e = 0 := by
-    have hh := congrArg (derivative ℚ) h1
+  have h2 : p * derivative (R := ℚ) (derivative (R := ℚ) Y) + c * (derivative (R := ℚ) Y) ^ 2 +
+      2 * d * derivative (R := ℚ) Y + e = 0 := by
+    have hh := congrArg (derivative (R := ℚ)) h1
     dsimp [p, b] at hh
     simp only [map_add, map_sub, map_zero, Derivation.leibniz, derivative_pow,
       derivative_X, Derivation.map_one_eq_zero, hd2, hd3, smul_eq_mul] at hh
     dsimp [p, c, d, e]
     convert hh using 1; ring
-  have h3 : p * derivative ℚ (derivative ℚ (derivative ℚ Y)) +
-      3 * (c * derivative ℚ Y + d) * derivative ℚ (derivative ℚ Y) +
-      f * (derivative ℚ Y) ^ 3 + 3 * g * (derivative ℚ Y) ^ 2 + 3 * h * derivative ℚ Y = 0 := by
-    have hh := congrArg (derivative ℚ) h2
+  have h3 : p * derivative (R := ℚ) (derivative (R := ℚ) (derivative (R := ℚ) Y)) +
+      3 * (c * derivative (R := ℚ) Y + d) * derivative (R := ℚ) (derivative (R := ℚ) Y) +
+      f * (derivative (R := ℚ) Y) ^ 3 + 3 * g * (derivative (R := ℚ) Y) ^ 2 + 3 * h * derivative (R := ℚ) Y = 0 := by
+    have hh := congrArg (derivative (R := ℚ)) h2
     dsimp [p, c, d, e] at hh
     simp only [map_add, map_sub, map_zero, Derivation.leibniz, derivative_pow,
       derivative_X, Derivation.map_one_eq_zero, hd2, hd3, hd6, smul_eq_mul] at hh
@@ -1628,7 +1628,7 @@ lemma cubic_ode (Y : PowerSeries ℚ)
     - 1200 * X * Y - 70 * X + 18 * Y ^ 2 - 27)) * h0
 
 lemma coeff_euler (Y : PowerSeries ℚ) (n : ℕ) :
-    coeff n (X * derivative ℚ Y) = n * coeff n Y := by
+    coeff n (X * derivative (R := ℚ) Y) = n * coeff n Y := by
   cases n with
   | zero => simp
   | succ n => rw [coeff_succ_X_mul, coeff_derivative]; push_cast; ring
@@ -1637,7 +1637,7 @@ set_option maxHeartbeats 2000000 in
 lemma cubic_euler (Y : PowerSeries ℚ)
     (h0 : X * Y ^ 3 + (X ^ 2 - X) * Y ^ 2 + (2 * X - 1) * Y + 1 = 0) :
     let F := 1 + X * Y;
-    let E := fun Z : PowerSeries ℚ => X * derivative ℚ Z
+    let E := fun Z : PowerSeries ℚ => X * derivative (R := ℚ) Z
     (-148 * E (E (E F)) + 542 * E (E F) - 554 * E F + 160 * F) +
     X ^ 1 * (1184 * E (E (E F)) - 2560 * E (E F) + 1418 * E F - 168 * F) +
     X ^ 2 * (296 * E (E (E F)) - 196 * E (E F) - 294 * E F + 54 * F) +
