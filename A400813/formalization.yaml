@@ -1,0 +1,77 @@
+version: "v0.4"
+project:
+  name: "Counting major star triples in marked Spectre subdivisions (A400813)"
+  description: "In the marked substitution model for a Spectre supertile, counts of major star triples satisfy an order-five recurrence for n at least five and a rational generating-function identity. The proof enumerates the children of 105 reachable cell types and derives a recurrence for the associated matrix counts."
+  authors:
+    -
+      name: "Daryl Martis"
+      github: "darylmartis"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    -
+      name: "Daryl Martis"
+      github: "darylmartis"
+classification:
+  arxiv:
+    - "math.CO"
+    - "math.MG"
+  msc2020:
+    - "52C20"
+    - "05A15"
+sources:
+  -
+    title: "On-Line Encyclopedia of Integer Sequences, A400813"
+    authors:
+      - "Boris K. Horvat"
+    contributors:
+      -
+        name: "Alper Ferudun"
+        role: "verified initial counts for the OEIS entry"
+    relationship: "formalizes"
+    id: "https://oeis.org/A400813"
+    location: "https://oeis.org/A400813"
+  -
+    title: "A chiral aperiodic monotile"
+    relationship: "background"
+    authors:
+      - "David Smith"
+      - "Joseph Samuel Myers"
+      - "Craig S. Kaplan"
+      - "Chaim Goodman-Strauss"
+    id: "https://arxiv.org/abs/2305.17743"
+    location: "https://arxiv.org/abs/2305.17743"
+  -
+    title: "Spectre tiling geometry and transition conventions"
+    relationship: "background"
+    authors:
+      - "Simon Tatham"
+    id: "https://www.chiark.greenend.org.uk/~sgtatham/quasiblog/aperiodic-spectre/"
+    location: "https://www.chiark.greenend.org.uk/~sgtatham/quasiblog/aperiodic-spectre/"
+related_formalizations:
+  -
+    title: "Left to Solve proof for A400813"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/280ddd4778e8e24b7665916d387e0b902f997286/proofs/oeis-a400813.lean"
+    relationship: "adapts"
+    note: "Port of the proof submitted by darylmartis in pull request 62682."
+  -
+    title: "Left to Solve statement for A400813"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/280ddd4778e8e24b7665916d387e0b902f997286/statements/oeis-a400813.lean"
+    relationship: "adapts"
+    note: "Earlier statement used by the accepted proof."
+status:
+  scope: "Geometric identification uses the marked hexagon substitution and transition tables described in the source. The theorem establishes the recurrence for the encoded subdivision; it does not provide an independent Euclidean reconstruction of the physical tiling."
+automation:
+  methods:
+    -
+      method: "agent"
+      models:
+        - "gpt-6.2-astra"
+      framework: "OpenAI Codex"
+      tool_setup: "Coding agents produced the source proof under the direction of Daryl Martis. An AI agent also prepared the Palomar port."
+  notes: "Daryl Martis (@darylmartis) takes responsibility for the AI-assisted formal proof and this port."
+fidelity:
+  divergences: "Geometric identification uses the marked hexagon substitution and transition tables described in the source. The theorem establishes the recurrence for the encoded subdivision; it does not provide an independent Euclidean reconstruction of the physical tiling."
+review:
+  status: "agent-reviewed"
+  notes: "The upstream project merged the formal proof. The records supplied here do not establish independent human peer review or discovery priority."
+acknowledgements: "Daryl Martis (@darylmartis) takes responsibility for the AI-assisted formal proof and this port."

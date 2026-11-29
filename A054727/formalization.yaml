@@ -1,0 +1,59 @@
+version: "v0.4"
+project:
+  name: "A recurrence for noncrossing forests on a circle (A054727)"
+  description: "For every n at least four, the count of noncrossing forests on n cyclically labelled vertices satisfies the polynomial recurrence proposed by R. J. Mathar. Decompositions at the first vertex yield equations for the forest and tree generating series. Eliminating the tree series gives the recurrence."
+  authors:
+    -
+      name: "Daryl Martis"
+      github: "darylmartis"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    -
+      name: "Daryl Martis"
+      github: "darylmartis"
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05A15"
+    - "05C30"
+sources:
+  -
+    title: "On-Line Encyclopedia of Integer Sequences, A054727"
+    authors:
+      - "Philippe Flajolet"
+    contributors:
+      -
+        name: "R. J. Mathar"
+        role: "recurrence proposer"
+    relationship: "formalizes"
+    id: "https://oeis.org/A054727"
+    location: "https://oeis.org/A054727"
+related_formalizations:
+  -
+    title: "Left to Solve proof for A054727"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/ecdc5b3cd31523dd326499f7c192b99c722770dc/proofs/oeis-a054727.lean"
+    relationship: "adapts"
+    note: "Port of the proof submitted by darylmartis in pull request 40207."
+  -
+    title: "Left to Solve statement for A054727"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/ecdc5b3cd31523dd326499f7c192b99c722770dc/statements/oeis-a054727.lean"
+    relationship: "adapts"
+    note: "Dugongue (@Dugongue) contributed the earlier Lean statement with Claude Code."
+status:
+  scope: "The statement counts acyclic simple graphs with noncrossing chords, without marking a root in each component. This convention matches the OEIS numerical data and differs from a literal reading of “rooted” in the entry title."
+automation:
+  methods:
+    -
+      method: "agent"
+      models:
+        - "gpt-6.2-astra"
+      framework: "OpenAI Codex"
+      tool_setup: "Coding agents produced the source proof under the direction of Daryl Martis. An AI agent also prepared the Palomar port."
+  notes: "Daryl Martis (@darylmartis) takes responsibility for the AI-assisted formal proof and this port. Dugongue (@Dugongue) contributed the earlier Lean statement with Claude Code."
+fidelity:
+  divergences: "The statement counts acyclic simple graphs with noncrossing chords, without marking a root in each component. This convention matches the OEIS numerical data and differs from a literal reading of “rooted” in the entry title."
+review:
+  status: "agent-reviewed"
+  notes: "The upstream project merged the formal proof. The records supplied here do not establish independent human peer review or discovery priority."
+acknowledgements: "Daryl Martis (@darylmartis) takes responsibility for the AI-assisted formal proof and this port. Dugongue (@Dugongue) contributed the earlier Lean statement with Claude Code."

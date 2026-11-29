@@ -1,0 +1,56 @@
+version: "v0.4"
+project:
+  name: "Base-five suffixes of Fibonacci numbers and their 77-gap pattern (A321170)"
+  description: "For every m at least four, 5^m has one-based rank 39+77(m−4) among positive indices n for which F_n ends in the base-five digits of n. A congruence classification and lift determine all terms through 5^(m+1), with the gaps specified by a pattern of length 77."
+  authors:
+    -
+      name: "Daryl Martis"
+      github: "darylmartis"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    -
+      name: "Daryl Martis"
+      github: "darylmartis"
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11B39"
+    - "11A07"
+sources:
+  -
+    title: "On-Line Encyclopedia of Integer Sequences, A321170"
+    authors:
+      - "Lars Blomberg"
+    contributors: []
+    relationship: "formalizes"
+    id: "https://oeis.org/A321170"
+    location: "https://oeis.org/A321170"
+related_formalizations:
+  -
+    title: "Left to Solve proof for A321170"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/4432fdd91bd5dea58344f688d68f6d83724a4c15/proofs/oeis-a321170.lean"
+    relationship: "adapts"
+    note: "Port of the proof submitted by darylmartis in pull request 55598."
+  -
+    title: "Left to Solve statement for A321170"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/4432fdd91bd5dea58344f688d68f6d83724a4c15/statements/oeis-a321170.lean"
+    relationship: "adapts"
+    note: "Earlier statement used by the accepted proof."
+status:
+  scope: "The theorem asserts an exact count below each 5^m and describes membership in the closed interval through the next power by cumulative sums of its explicit gaps."
+automation:
+  methods:
+    -
+      method: "agent"
+      models:
+        - "gpt-6.2-astra"
+      framework: "OpenAI Codex"
+      tool_setup: "Coding agents produced the source proof under the direction of Daryl Martis. An AI agent also prepared the Palomar port."
+  notes: "Daryl Martis (@darylmartis) takes responsibility for the AI-assisted formal proof and this port."
+fidelity:
+  divergences: "The theorem asserts an exact count below each 5^m and describes membership in the closed interval through the next power by cumulative sums of its explicit gaps."
+review:
+  status: "agent-reviewed"
+  notes: "The upstream project merged the formal proof. The records supplied here do not establish independent human peer review or discovery priority."
+acknowledgements: "Daryl Martis (@darylmartis) takes responsibility for the AI-assisted formal proof and this port."

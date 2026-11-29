@@ -1,0 +1,59 @@
+version: "v0.4"
+project:
+  name: "A recurrence for constrained first-quadrant lattice walks (A284230)"
+  description: "For n at least four, the number of admissible self-avoiding first-quadrant walks to (n,0) satisfies R. J. Mathar’s fourth-order recurrence. Partitioning the walks by the last increase of coordinate sum yields a shorter recurrence whose coefficients depend on parity."
+  authors:
+    -
+      name: "Daryl Martis"
+      github: "darylmartis"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    -
+      name: "Daryl Martis"
+      github: "darylmartis"
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05A15"
+    - "05C38"
+sources:
+  -
+    title: "On-Line Encyclopedia of Integer Sequences, A284230"
+    authors:
+      - "Alois P. Heinz"
+    contributors:
+      -
+        name: "R. J. Mathar"
+        role: "order-four recurrence proposer"
+    relationship: "formalizes"
+    id: "https://oeis.org/A284230"
+    location: "https://oeis.org/A284230"
+related_formalizations:
+  -
+    title: "Left to Solve proof for A284230"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/ed5e81b4d8946cbc9d496b21964668d8dd130a3a/proofs/oeis-a284230.lean"
+    relationship: "adapts"
+    note: "Port of the proof submitted by darylmartis in pull request 52829."
+  -
+    title: "Left to Solve statement for A284230"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/ed5e81b4d8946cbc9d496b21964668d8dd130a3a/statements/oeis-a284230.lean"
+    relationship: "adapts"
+    note: "Earlier statement used by the accepted proof."
+status:
+  scope: "Walks are defined recursively by paths within successive constant-sum layers. The interpretation of this decomposition as the OEIS step-by-step walks is explained in the source; the formal theorem counts the layer-defined objects."
+automation:
+  methods:
+    -
+      method: "agent"
+      models:
+        - "gpt-6.2-astra"
+      framework: "OpenAI Codex"
+      tool_setup: "Coding agents produced the source proof under the direction of Daryl Martis. An AI agent also prepared the Palomar port."
+  notes: "Daryl Martis (@darylmartis) takes responsibility for the AI-assisted formal proof and this port."
+fidelity:
+  divergences: "Walks are defined recursively by paths within successive constant-sum layers. The interpretation of this decomposition as the OEIS step-by-step walks is explained in the source; the formal theorem counts the layer-defined objects."
+review:
+  status: "agent-reviewed"
+  notes: "The upstream project merged the formal proof. The records supplied here do not establish independent human peer review or discovery priority."
+acknowledgements: "Daryl Martis (@darylmartis) takes responsibility for the AI-assisted formal proof and this port."

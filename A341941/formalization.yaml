@@ -1,0 +1,68 @@
+version: "v0.4"
+project:
+  name: "Alternating edge counts for unlabeled even graphs (A341941)"
+  description: "For each n, the alternating sum by edge count over unlabeled even graphs on n vertices equals the number of self-complementary switching classes. A Walsh transform equates the traces of two linear actions and proves Peter Luschny’s identity."
+  authors:
+    -
+      name: "Daryl Martis"
+      github: "darylmartis"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    -
+      name: "Daryl Martis"
+      github: "darylmartis"
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C30"
+    - "05C50"
+sources:
+  -
+    title: "On-Line Encyclopedia of Integer Sequences, A341941"
+    authors:
+      - "Petros Hadjicostas"
+    contributors:
+      -
+        name: "Peter Luschny"
+        role: "alternating row-sum conjecture proposer"
+    relationship: "formalizes"
+    id: "https://oeis.org/A341941"
+    location: "https://oeis.org/A341941"
+  -
+    title: "On-Line Encyclopedia of Integer Sequences, A263626"
+    relationship: "formalizes"
+    id: "https://oeis.org/A263626"
+    location: "https://oeis.org/A263626"
+related_formalizations:
+  -
+    title: "Left to Solve proof for A341941"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/e84aa6cfeb7106bfe4e2189accda8ef26f476ebd/proofs/oeis-a341941.lean"
+    relationship: "adapts"
+    note: "Port of the proof submitted by darylmartis in pull request 53029."
+  -
+    title: "Left to Solve statement for A341941"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/e84aa6cfeb7106bfe4e2189accda8ef26f476ebd/statements/oeis-a341941.lean"
+    relationship: "adapts"
+    note: "The model of graphs and group actions adapts a formalization by Sarvesh Kapre (Left to Solve pull request 46384)."
+  -
+    title: "Graph classes and switching in the earlier statement by Sarvesh Kapre"
+    id: "https://github.com/lefttosolve2/open-math-agents/pull/46384"
+    relationship: "builds-on"
+status:
+  scope: "Graphs are encoded as binary edge sets; the proof takes permutation orbits and switching classes. Its claim is the alternating row-sum identity connecting A341941 to A263626."
+automation:
+  methods:
+    -
+      method: "agent"
+      models:
+        - "gpt-6.2-astra"
+      framework: "OpenAI Codex"
+      tool_setup: "Coding agents produced the source proof under the direction of Daryl Martis. An AI agent also prepared the Palomar port."
+  notes: "Daryl Martis (@darylmartis) takes responsibility for the AI-assisted formal proof and this port. The model of graphs and group actions adapts a formalization by Sarvesh Kapre (Left to Solve pull request 46384)."
+fidelity:
+  divergences: "Graphs are encoded as binary edge sets; the proof takes permutation orbits and switching classes. Its claim is the alternating row-sum identity connecting A341941 to A263626."
+review:
+  status: "agent-reviewed"
+  notes: "The upstream project merged the formal proof. The records supplied here do not establish independent human peer review or discovery priority."
+acknowledgements: "Daryl Martis (@darylmartis) takes responsibility for the AI-assisted formal proof and this port. The model of graphs and group actions adapts a formalization by Sarvesh Kapre (Left to Solve pull request 46384)."

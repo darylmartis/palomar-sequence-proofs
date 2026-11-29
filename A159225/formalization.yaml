@@ -1,0 +1,58 @@
+version: "v0.4"
+project:
+  name: "Generating function for square arrays with prescribed 2-by-2 sums (A159225)"
+  description: "Count square arrays of nonnegative perfect squares for which each adjacent 2-by-2 block sums to 25. Dividing the count by four gives the coefficients of the rational generating function conjectured by Maksym Voznyy. The proof classifies binary stripe patterns and sums their contributions by board-size parity."
+  authors:
+    -
+      name: "Daryl Martis"
+      github: "darylmartis"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    -
+      name: "Daryl Martis"
+      github: "darylmartis"
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05A15"
+sources:
+  -
+    title: "On-Line Encyclopedia of Integer Sequences, A159225"
+    authors:
+      - "R. H. Hardin"
+    contributors:
+      -
+        name: "Maksym Voznyy"
+        role: "generating-function conjecture proposer"
+    relationship: "formalizes"
+    id: "https://oeis.org/A159225"
+    location: "https://oeis.org/A159225"
+related_formalizations:
+  -
+    title: "Left to Solve proof for A159225"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/cf831d3dcfdd8c8865d373a396bfba4fbe32a6db/proofs/oeis-a159225.lean"
+    relationship: "adapts"
+    note: "Port of the proof submitted by darylmartis in pull request 46435."
+  -
+    title: "Left to Solve statement for A159225"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/cf831d3dcfdd8c8865d373a396bfba4fbe32a6db/statements/oeis-a159225.lean"
+    relationship: "adapts"
+    note: "Earlier statement used by the accepted proof."
+status:
+  scope: "The board side is at least two. Each entry is encoded by its unique nonnegative square root between zero and five. The main equality is an identity of formal power series over the rationals with the denominator cleared and the offset encoded by a factor of X squared."
+automation:
+  methods:
+    -
+      method: "agent"
+      models:
+        - "gpt-6.2-astra"
+      framework: "OpenAI Codex"
+      tool_setup: "Coding agents produced the source proof under the direction of Daryl Martis. An AI agent also prepared the Palomar port."
+  notes: "Daryl Martis (@darylmartis) takes responsibility for the AI-assisted formal proof and this port."
+fidelity:
+  divergences: "The board side is at least two. Each entry is encoded by its unique nonnegative square root between zero and five. The main equality is an identity of formal power series over the rationals with the denominator cleared and the offset encoded by a factor of X squared."
+review:
+  status: "agent-reviewed"
+  notes: "The upstream project merged the formal proof. The records supplied here do not establish independent human peer review or discovery priority."
+acknowledgements: "Daryl Martis (@darylmartis) takes responsibility for the AI-assisted formal proof and this port."

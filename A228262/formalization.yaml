@@ -1,0 +1,58 @@
+version: "v0.4"
+project:
+  name: "Counting distinct third differences of six-term arrays (A228262)"
+  description: "For arrays of six integers in the interval from zero through n, identify all triples of consecutive third differences. Their count obeys an explicit cubic for n greater than four, a rational generating function and an order-four recurrence for n greater than eight. The proof counts distinct images by selecting representatives."
+  authors:
+    -
+      name: "Daryl Martis"
+      github: "darylmartis"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    -
+      name: "Daryl Martis"
+      github: "darylmartis"
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05A15"
+sources:
+  -
+    title: "On-Line Encyclopedia of Integer Sequences, A228262"
+    authors:
+      - "R. H. Hardin"
+    contributors:
+      -
+        name: "Colin Barker"
+        role: "generating-function and recurrence proposer"
+    relationship: "formalizes"
+    id: "https://oeis.org/A228262"
+    location: "https://oeis.org/A228262"
+related_formalizations:
+  -
+    title: "Left to Solve proof for A228262"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/6e8acceb34c2c33911daa8ac34bee036ed2463e4/proofs/oeis-a228262.lean"
+    relationship: "adapts"
+    note: "Port of the proof submitted by darylmartis in pull request 53186."
+  -
+    title: "Left to Solve statement for A228262"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/6e8acceb34c2c33911daa8ac34bee036ed2463e4/statements/oeis-a228262.lean"
+    relationship: "adapts"
+    note: "Sudharsan Rajendiran (@SudharsanAnimations) contributed the earlier Lean statement."
+status:
+  scope: "The generating series begins at n = 1 and has constant term zero. The three positive-index claims are proved with the separate ranges stated in the formal theorem."
+automation:
+  methods:
+    -
+      method: "agent"
+      models:
+        - "gpt-6.2-astra"
+      framework: "OpenAI Codex"
+      tool_setup: "Coding agents produced the source proof under the direction of Daryl Martis. An AI agent also prepared the Palomar port."
+  notes: "Daryl Martis (@darylmartis) takes responsibility for the AI-assisted formal proof and this port. Sudharsan Rajendiran (@SudharsanAnimations) contributed the earlier Lean statement."
+fidelity:
+  divergences: "The generating series begins at n = 1 and has constant term zero. The three positive-index claims are proved with the separate ranges stated in the formal theorem."
+review:
+  status: "agent-reviewed"
+  notes: "The upstream project merged the formal proof. The records supplied here do not establish independent human peer review or discovery priority."
+acknowledgements: "Daryl Martis (@darylmartis) takes responsibility for the AI-assisted formal proof and this port. Sudharsan Rajendiran (@SudharsanAnimations) contributed the earlier Lean statement."

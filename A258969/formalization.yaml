@@ -1,0 +1,61 @@
+version: "v0.4"
+project:
+  name: "A cubic differential equation for pattern-avoiding labelled binary trees (A258969)"
+  description: "A decomposition of two-coloured shuffle trees identifies the A227250 count on n+1 leaves with n! times the nth coefficient of a rational formal power series A satisfying A(0)=1 and A′=1+A³. Splitting a tree at the lowest common ancestor of its two smallest leaves gives the coefficient identity."
+  authors:
+    -
+      name: "Daryl Martis"
+      github: "darylmartis"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    -
+      name: "Daryl Martis"
+      github: "darylmartis"
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05A15"
+    - "05C05"
+sources:
+  -
+    title: "On-Line Encyclopedia of Integer Sequences, A258969"
+    authors:
+      - "Vaclav Kotesovec"
+    contributors: []
+    relationship: "formalizes"
+    id: "https://oeis.org/A258969"
+    location: "https://oeis.org/A258969"
+  -
+    title: "On-Line Encyclopedia of Integer Sequences, A227250"
+    relationship: "formalizes"
+    id: "https://oeis.org/A227250"
+    location: "https://oeis.org/A227250"
+related_formalizations:
+  -
+    title: "Left to Solve proof for A258969"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/a180dfc2043d2272ae4331cc1663145c131278aa/proofs/oeis-a258969.lean"
+    relationship: "adapts"
+    note: "Port of the proof submitted by darylmartis in pull request 45758."
+  -
+    title: "Left to Solve statement for A258969"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/a180dfc2043d2272ae4331cc1663145c131278aa/statements/oeis-a258969.lean"
+    relationship: "adapts"
+    note: "Earlier statement used by the accepted proof."
+status:
+  scope: "The theorem quantifies over every formal power series satisfying the equation and initial value. The tree definition uses the first six-pattern family in A227250."
+automation:
+  methods:
+    -
+      method: "agent"
+      models:
+        - "gpt-6.2-astra"
+      framework: "OpenAI Codex"
+      tool_setup: "Coding agents produced the source proof under the direction of Daryl Martis. An AI agent also prepared the Palomar port."
+  notes: "Daryl Martis (@darylmartis) takes responsibility for the AI-assisted formal proof and this port."
+fidelity:
+  divergences: "The theorem quantifies over every formal power series satisfying the equation and initial value. The tree definition uses the first six-pattern family in A227250."
+review:
+  status: "agent-reviewed"
+  notes: "The upstream project merged the formal proof. The records supplied here do not establish independent human peer review or discovery priority."
+acknowledgements: "Daryl Martis (@darylmartis) takes responsibility for the AI-assisted formal proof and this port."

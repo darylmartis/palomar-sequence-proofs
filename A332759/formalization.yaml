@@ -1,0 +1,59 @@
+version: "v0.4"
+project:
+  name: "Sharp exponential bounds for the binary product in A332759"
+  description: "For the sequence defined by a binary product of recursively specified counts, there are constants A and C such that A C^n < a(n) < C^n for all positive n. The lower and upper limits of a(n)/C^n are A and 1. The proof certifies numerical intervals for both constants, including 54 decimal places for A."
+  authors:
+    -
+      name: "Daryl Martis"
+      github: "darylmartis"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    -
+      name: "Daryl Martis"
+      github: "darylmartis"
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05A16"
+    - "20B30"
+sources:
+  -
+    title: "On-Line Encyclopedia of Integer Sequences, A332759"
+    authors:
+      - "Nick Krempel"
+    contributors:
+      -
+        name: "Vaclav Kotesovec"
+        role: "sharp-constant conjecture proposer"
+    relationship: "formalizes"
+    id: "https://oeis.org/A332759"
+    location: "https://oeis.org/A332759"
+related_formalizations:
+  -
+    title: "Left to Solve proof for A332759"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/9ee7826954053969c1cb698ebe9bbb0e3f1233fb/proofs/oeis-a332759.lean"
+    relationship: "adapts"
+    note: "Port of the proof submitted by darylmartis in pull request 50741."
+  -
+    title: "Left to Solve statement for A332759"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/9ee7826954053969c1cb698ebe9bbb0e3f1233fb/statements/oeis-a332759.lean"
+    relationship: "adapts"
+    note: "Earlier statement used by the accepted proof."
+status:
+  scope: "The formalization starts with the binary-product formula used by OEIS. The identification with the identity and involutions of a Sylow 2-subgroup is background; the group-theoretic derivation is outside the theorem."
+automation:
+  methods:
+    -
+      method: "agent"
+      models:
+        - "gpt-6.2-astra"
+      framework: "OpenAI Codex"
+      tool_setup: "Coding agents produced the source proof under the direction of Daryl Martis. An AI agent also prepared the Palomar port."
+  notes: "Daryl Martis (@darylmartis) takes responsibility for the AI-assisted formal proof and this port."
+fidelity:
+  divergences: "The formalization starts with the binary-product formula used by OEIS. The identification with the identity and involutions of a Sylow 2-subgroup is background; the group-theoretic derivation is outside the theorem."
+review:
+  status: "agent-reviewed"
+  notes: "The upstream project merged the formal proof. The records supplied here do not establish independent human peer review or discovery priority."
+acknowledgements: "Daryl Martis (@darylmartis) takes responsibility for the AI-assisted formal proof and this port."

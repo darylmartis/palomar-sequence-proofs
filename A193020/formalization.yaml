@@ -1,0 +1,69 @@
+version: "v0.4"
+project:
+  name: "Nine formulas for binary self-shuffles near powers of two (A193020)"
+  description: "The number of distinct interleavings of two copies of a binary word has nine explicit formulas at arguments 2^k+j, for j from −5 through 3. A classification of output words by the gaps between marker digits proves the nine identities together."
+  authors:
+    -
+      name: "Daryl Martis"
+      github: "darylmartis"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    -
+      name: "Daryl Martis"
+      github: "darylmartis"
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "68R15"
+    - "05A15"
+sources:
+  -
+    title: "On-Line Encyclopedia of Integer Sequences, A193020"
+    authors:
+      - "John W. Layman"
+    contributors: []
+    relationship: "formalizes"
+    id: "https://oeis.org/A193020"
+    location: "https://oeis.org/A193020"
+  -
+    title: "Roots of Binary Shuffle Squares, Proposition 1"
+    relationship: "background"
+    authors:
+      - "Dominika Datko"
+      - "Bartłomiej Pawlik"
+    id: "https://doi.org/10.3390/sym17020305"
+    location: "https://doi.org/10.3390/sym17020305"
+related_formalizations:
+  -
+    title: "Left to Solve proof for A193020"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/cb81d8ac7f67316cd956814f1463a9196eb87838/proofs/oeis-a193020.lean"
+    relationship: "adapts"
+    note: "Port of the proof submitted by darylmartis in pull request 64071."
+  -
+    title: "Left to Solve statement for A193020"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/cb81d8ac7f67316cd956814f1463a9196eb87838/statements/oeis-a193020.lean"
+    relationship: "adapts"
+    note: "Earlier statement used by the accepted proof."
+  -
+    title: "Prior formal results for A193020"
+    id: "https://the-omega-institute.github.io/trureturing-mdbook/Library/Digit/layman2011a193020.html"
+    relationship: "other"
+    note: "Previously reported formal proofs cover the minus-four and plus-one cases."
+status:
+  scope: "The quantifiers in the advertised theorem assert a common sufficiently large k. Its proof supplies k ≥ 4. Distinct output words are counted once even when several interleavings give the same word. Earlier work includes the one-marker count and two previously formalized cases."
+automation:
+  methods:
+    -
+      method: "agent"
+      models:
+        - "gpt-6.2-astra"
+      framework: "OpenAI Codex"
+      tool_setup: "Coding agents produced the source proof under the direction of Daryl Martis. An AI agent also prepared the Palomar port."
+  notes: "Daryl Martis (@darylmartis) takes responsibility for the AI-assisted formal proof and this port."
+fidelity:
+  divergences: "The quantifiers in the advertised theorem assert a common sufficiently large k. Its proof supplies k ≥ 4. Distinct output words are counted once even when several interleavings give the same word. Earlier work includes the one-marker count and two previously formalized cases."
+review:
+  status: "agent-reviewed"
+  notes: "The upstream project merged the formal proof. The records supplied here do not establish independent human peer review or discovery priority."
+acknowledgements: "Daryl Martis (@darylmartis) takes responsibility for the AI-assisted formal proof and this port."
