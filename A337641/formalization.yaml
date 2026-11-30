@@ -1,0 +1,60 @@
+version: "v0.4"
+project:
+  name: "Seven sides in the central square of a lattice cross (A337641)"
+  description: >-
+    Join every pair of distinct lattice vertices of an equal-armed cross whose
+    segment stays inside the cross. For every nonnegative integral arm length,
+    every resulting region in the open central unit square has at most seven
+    sides. The region containing (2/5, 1/9) at arm length nine attains seven.
+    The proof derives constraints for the two families of cutting lines and
+    excludes a cell on which all eight candidate sides survive.
+  authors:
+    - name: "Daryl Martis"
+      github: "darylmartis"
+  responsible_maintainers:
+    - name: "Daryl Martis"
+      github: "darylmartis"
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["52C35", "05B45"]
+sources:
+  - title: "OEIS A337641, seven-side conjecture in the comments"
+    authors: ["Lars Blomberg", "Scott R. Shannon", "N. J. A. Sloane"]
+    contributors:
+      - name: "Lars Blomberg"
+        role: "Recorded the arm-length-nine example and proposed the universal seven-side bound."
+    id: "https://oeis.org/A337641"
+    location: "Comment dated September 19, 2020"
+    relationship: "formalizes"
+  - title: "OEIS A331456, drawing on an equal-armed cross"
+    authors: ["Scott R. Shannon", "N. J. A. Sloane"]
+    id: "https://oeis.org/A331456"
+    location: "Definition of the cross and segments"
+    relationship: "background"
+related_formalizations:
+  - title: "Left to Solve proposed geometric statement for A337641"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/c2eda69b7eac0c6a2a73ed973ca4295fe09fdabb/statements/oeis-a337641.lean"
+    relationship: "adapts"
+    note: "The Challenge preserves the definitions and proposition submitted by retiredrats in PR 121214. The substantive proof is included in Solution.lean."
+automation:
+  methods:
+    - method: "agent"
+      models: ["gpt-6"]
+      framework: "OpenAI Codex"
+      tool_setup: "Codex generated the geometric and arithmetic proof, verified its original Lean version, and prepared this standalone port for Daryl Martis."
+fidelity:
+  divergences: >-
+    The side count is the cardinality of the extreme points of the closure of
+    the connected component containing a point of the open central square.
+    The target asserts a universal upper bound together with existence of a
+    region attaining it; the proof gives an explicit point and arm length.
+    The region-count sequence itself is outside the scope of the theorem.
+review:
+  status: "agent-reviewed"
+  notes: >-
+    The original proof compiled against the pinned geometric statement in Lean
+    4.33.1. The reported axioms were propext, Classical.choice and Quot.sound.
+    The seven-sided witness was also checked using exact rational arithmetic.
+    These checks and the manuscript review were performed by Codex. Independent
+    human mathematical review has not been documented.

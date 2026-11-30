@@ -1,4 +1,4 @@
-# Lean proofs for sixteen integer sequences
+# Lean proofs for OEIS problems
 
 Daryl Martis (`darylmartis`) maintains these AI-assisted Lean proofs. Each directory contains a statement and its proof for a separate Palomar check. The upstream pull requests document the original submissions. The mathematical sources and any differences from them are identified in each project’s metadata.
 
@@ -17,6 +17,7 @@ Daryl Martis (`darylmartis`) maintains these AI-assisted Lean proofs. Each direc
 | [A321170](https://oeis.org/A321170) | [Base-five suffixes of Fibonacci numbers and their 77-gap pattern (A321170)](A321170/) | [#55598](https://github.com/lefttosolve2/open-math-agents/pull/55598) |
 | [A332759](https://oeis.org/A332759) | [Sharp exponential bounds for the binary product in A332759](A332759/) | [#50741](https://github.com/lefttosolve2/open-math-agents/pull/50741) |
 | [A334559](https://oeis.org/A334559) | [The winner of the numbered kings elimination game](A334559/) | [#80048](https://github.com/lefttosolve2/open-math-agents/pull/80048) |
+| [A337641](https://oeis.org/A337641) | [Seven sides in the central square of a lattice cross](A337641/) | [Proof in this repository](A337641/Solution.lean) |
 | [A341941](https://oeis.org/A341941) | [Alternating edge counts for unlabeled even graphs (A341941)](A341941/) | [#53029](https://github.com/lefttosolve2/open-math-agents/pull/53029) |
 | [A344960](https://oeis.org/A344960) | [The binary-complement permutation in Wythoff order](A344960/) | [#81816](https://github.com/lefttosolve2/open-math-agents/pull/81816) |
 | [A400813](https://oeis.org/A400813) | [Counting major star triples in marked Spectre subdivisions (A400813)](A400813/) | [#62682](https://github.com/lefttosolve2/open-math-agents/pull/62682) |
