@@ -1,0 +1,45 @@
+version: "v0.4"
+project:
+  name: "Regions cut by side-parallel diagonals at even indices (A165217)"
+  description: "The proof establishes the formula proposed by Thomas Young for the number of interior regions cut out by side-parallel diagonals of a regular 4n-gon for every n at least two."
+  authors:
+    - name: "Daryl Martis"
+      github: "darylmartis"
+  responsible_maintainers:
+    - name: "Daryl Martis"
+      github: "darylmartis"
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["52C30"]
+sources:
+  - title: "OEIS A165217, interior regions of a polygon dissected by diagonals parallel to its sides"
+    id: "https://oeis.org/A165217"
+    location: "Conjecture in the formula section"
+    authors: ["Chintan"]
+    contributors:
+      - name: "Thomas Young"
+        role: "Proposed the even-index formula in 2018."
+    relationship: "formalizes"
+related_formalizations:
+  - title: "Left to Solve statement of A165217"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/2abe8cf0b841c34dcea6b6a39cb686b2f2a06918/statements/oeis-a165217.lean"
+    relationship: "adapts"
+    note: "The upstream statement credits darylmartis."
+  - title: "Left to Solve proof of A165217"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/2abe8cf0b841c34dcea6b6a39cb686b2f2a06918/proofs/oeis-a165217.lean"
+    relationship: "adapts"
+    note: "Daryl Martis submitted the accepted proof in pull request 103273."
+status:
+  scope: "All even indices 2n with n at least two are covered."
+automation:
+  methods:
+    - method: "agent"
+      models: ["gpt-6.2-astra"]
+      framework: "OpenAI Codex"
+      tool_setup: "The upstream proof submission reports Codex assistance. Codex also adapted the proof to standalone Lean modules."
+fidelity:
+  divergences: "The formal statement defines the region count by a weighted chord-crossing sum from Euler's formula. The geometric interpretation is documented in the statement."
+review:
+  status: "unchecked"
+  notes: "The upstream proof was merged. Independent mathematical review before Palomar submission is undocumented."

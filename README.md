@@ -1,4 +1,4 @@
-# Lean proofs for fifteen integer sequences
+# Lean proofs for sixteen integer sequences
 
 Daryl Martis (`darylmartis`) maintains these AI-assisted Lean proofs. Each directory contains a statement and its proof for a separate Palomar check. The upstream pull requests document the original submissions. The mathematical sources and any differences from them are identified in each project’s metadata.
 
@@ -6,6 +6,7 @@ Daryl Martis (`darylmartis`) maintains these AI-assisted Lean proofs. Each direc
 |---|---|---|
 | [A054727](https://oeis.org/A054727) | [A recurrence for noncrossing forests on a circle (A054727)](A054727/) | [#40207](https://github.com/lefttosolve2/open-math-agents/pull/40207) |
 | [A159225](https://oeis.org/A159225) | [Generating function for square arrays with prescribed 2-by-2 sums (A159225)](A159225/) | [#46435](https://github.com/lefttosolve2/open-math-agents/pull/46435) |
+| [A165217](https://oeis.org/A165217) | [Regions cut by side-parallel diagonals at even indices](A165217/) | [#103273](https://github.com/lefttosolve2/open-math-agents/pull/103273) |
 | [A193020](https://oeis.org/A193020) | [Nine formulas for binary self-shuffles near powers of two (A193020)](A193020/) | [#64071](https://github.com/lefttosolve2/open-math-agents/pull/64071) |
 | [A221022](https://oeis.org/A221022) | [Counting exactly-one-neighbor patterns on four-column strips](A221022/) | [#78303](https://github.com/lefttosolve2/open-math-agents/pull/78303) |
 | [A221589](https://oeis.org/A221589) | [Counting four-column patterns with one matching king-move neighbor](A221589/) | [#79419](https://github.com/lefttosolve2/open-math-agents/pull/79419) |
