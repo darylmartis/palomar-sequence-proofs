@@ -1,4 +1,4 @@
-# Lean proofs for fourteen integer sequences
+# Lean proofs for fifteen integer sequences
 
 Daryl Martis (`darylmartis`) maintains these AI-assisted Lean proofs. Each directory contains a statement and its proof for a separate Palomar check. The upstream pull requests document the original submissions. The mathematical sources and any differences from them are identified in each project’s metadata.
 
@@ -11,6 +11,7 @@ Daryl Martis (`darylmartis`) maintains these AI-assisted Lean proofs. Each direc
 | [A221589](https://oeis.org/A221589) | [Counting four-column patterns with one matching king-move neighbor](A221589/) | [#79419](https://github.com/lefttosolve2/open-math-agents/pull/79419) |
 | [A228262](https://oeis.org/A228262) | [Counting distinct third differences of six-term arrays (A228262)](A228262/) | [#53186](https://github.com/lefttosolve2/open-math-agents/pull/53186) |
 | [A258969](https://oeis.org/A258969) | [A cubic differential equation for pattern-avoiding labelled binary trees (A258969)](A258969/) | [#45758](https://github.com/lefttosolve2/open-math-agents/pull/45758) |
+| [A260952](https://oeis.org/A260952) | [Late-coefficient asymptotics for A109253](A260952/) | [#96115](https://github.com/lefttosolve2/open-math-agents/pull/96115) |
 | [A284230](https://oeis.org/A284230) | [A recurrence for constrained first-quadrant lattice walks (A284230)](A284230/) | [#52829](https://github.com/lefttosolve2/open-math-agents/pull/52829) |
 | [A321170](https://oeis.org/A321170) | [Base-five suffixes of Fibonacci numbers and their 77-gap pattern (A321170)](A321170/) | [#55598](https://github.com/lefttosolve2/open-math-agents/pull/55598) |
 | [A332759](https://oeis.org/A332759) | [Sharp exponential bounds for the binary product in A332759](A332759/) | [#50741](https://github.com/lefttosolve2/open-math-agents/pull/50741) |

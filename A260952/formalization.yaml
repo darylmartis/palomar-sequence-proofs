@@ -1,0 +1,42 @@
+version: "v0.4"
+project:
+  name: "Late-coefficient asymptotics for OEIS A260952"
+  description: "For any real coefficient sequence giving the full asymptotic expansion of the normalized sequence A109253, the theorem proves Václav Kotešovec’s predicted leading growth as the coefficient index tends to infinity."
+  authors:
+    - name: "Daryl Martis"
+      github: "darylmartis"
+  responsible_maintainers:
+    - name: "Daryl Martis"
+      github: "darylmartis"
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05A16"]
+sources:
+  - title: "OEIS A260952, coefficients in asymptotic expansions of A109253 and A112225"
+    id: "https://oeis.org/A260952"
+    location: "Conjecture in the formula section"
+    authors: ["Václav Kotešovec"]
+    relationship: "formalizes"
+related_formalizations:
+  - title: "Left to Solve statement of A260952"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/0cc877cebf59e54d757d78921d01034f18eb5dd1/statements/oeis-a260952.lean"
+    relationship: "adapts"
+    note: "The upstream statement credits Sudharsan Rajendiran."
+  - title: "Left to Solve proof of A260952"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/0cc877cebf59e54d757d78921d01034f18eb5dd1/proofs/oeis-a260952.lean"
+    relationship: "adapts"
+    note: "Daryl Martis submitted the accepted proof in pull request 96115."
+status:
+  scope: "The theorem quantifies over all coefficient sequences satisfying the expansion condition for A109253."
+automation:
+  methods:
+    - method: "agent"
+      models: ["gpt-6.2-astra"]
+      framework: "OpenAI Codex"
+      tool_setup: "The upstream proof submission reports Codex assistance. Codex also adapted the proof to standalone Lean modules."
+fidelity:
+  divergences: "The formal theorem uses the A109253 characterization. The OEIS entry also describes the coefficients via A112225."
+review:
+  status: "unchecked"
+  notes: "The upstream proof was merged. Independent mathematical review before Palomar submission is undocumented."
