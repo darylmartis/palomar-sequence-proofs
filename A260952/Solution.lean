@@ -38,10 +38,7 @@ def IsExpansion (c : ℕ → ℝ) : Prop :=
         ∑ k ∈ Finset.range K, c k / (2 * (n : ℝ)) ^ k)
       (fun n : ℕ => 1 / (n : ℝ) ^ K)
 
-abbrev PalomarTarget : Prop :=
-    ∀ c : ℕ → ℝ, IsExpansion c →
-      Asymptotics.IsEquivalent Filter.atTop c
-        (fun k : ℕ => -((k.factorial : ℝ) * 2 ^ (k + 1)) / (9 * Real.log 3 ^ (k + 1)))
+
 
 end OMA.S_oeis_a260952
 
@@ -1010,7 +1007,12 @@ section
 
 open OMA.S_oeis_a260952 A260952Expansion
 
-theorem OMA.S_oeis_a260952.main : OMA.S_oeis_a260952.PalomarTarget := by
+open OMA.S_oeis_a260952
+
+theorem OMA.S_oeis_a260952.main :
+    ∀ c : ℕ → ℝ, IsExpansion c →
+      Asymptotics.IsEquivalent Filter.atTop c
+        (fun k : ℕ => -((k.factorial : ℝ) * 2 ^ (k + 1)) / (9 * Real.log 3 ^ (k + 1))) := by
   intro c hc
   let b := fun n : ℕ => (A109253 n : ℝ) / ((n.factorial : ℝ) * 2^n)
   have h₁ : recovers b c := recovers_of_bound b c hc
