@@ -1,0 +1,11 @@
+{
+  "k": 933139663,
+  "method": "Abel smoothing and finite Fourier inversion",
+  "nmax": 4398840,
+  "hmax": 2000000,
+  "L": "[0.1893 +/- 7.60e-5]",
+  "tail1": "[5.119817000131149025647378089658e-7 +/- 3.91e-38]",
+  "tail2": "[5.3033567357356304526420244606462e-5 +/- 3.51e-37]",
+  "constant": "[8.67 +/- 7.26e-3]",
+  "beats_previous_upper": true
+}
