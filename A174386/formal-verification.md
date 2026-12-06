@@ -1,0 +1,7 @@
+# Formal verification and earlier disproof
+
+[Disproof.lean](Disproof.lean) proves that 15 admissible triangles tile an 18-by-18 square. At order 15 this gives a minimum of at most 324, contradicting the listed 441. The Lean proof checks all 105 pairs for disjoint interiors, verifies all tile sizes and covers the full square with eight vertical strips. It uses the exact definition in the project's [A174386 statement](https://github.com/lefttosolve2/open-math-agents/blob/main/statements/oeis-a174386.lean).
+
+Lean 4.33.1 compiled the file with the project's pinned Mathlib. The project linter recognized it as a complete disproof of the root statement. The kernel axiom audit for `OMA.disproof` reported only `propext`, `Classical.choice` and `Quot.sound`. To reproduce, copy the file into a checkout with the project statement available under `OMAStatements.S_oeis_a174386` and run `lake env lean Disproof.lean`. The smaller-area exclusion is a separate computational result described in [the search report](README.md).
+
+PerthMoose submitted an earlier disproof of the overall list on 4 December 2026 by giving **19** triangles with area 578 where the conjecture predicted 722. The construction here concerns **15** triangles, and gives a corrected minimum for that entry. Daryl Martis independently obtained this order-15 result with AI assistance. The submission dates give the earlier contributor priority for refuting the overall list. [Earlier order-19 submission](https://github.com/lefttosolve2/open-math-agents/pull/188894)
